@@ -88,6 +88,8 @@ export default function App() {
   const origin = f.near === "me" ? me : PLACES.find((p) => p.id === f.near) || null;
   const all = data?.tournaments || [];
   const results = useMemo(() => filterTournaments(all, f, origin), [all, f, origin]);
+  const farther = useMemo(() => filterTournaments(all, f, origin, { farther: true }), [all, f, origin]);
+  const [showFarther, setShowFarther] = useState(false);
   const typeCounts = useMemo(() => {
     const today = todayIso(), c = {};
     for (const t of all) if ((t.endDate || t.startDate) >= today) c[t.type] = (c[t.type] || 0) + 1;
@@ -205,6 +207,17 @@ export default function App() {
                 <button type="button" className="btn btn--outline" onClick={() => setShown((n) => n + PAGE)}>
                   Show more ({results.length - shown} more)
                 </button>
+              </div>
+            )}
+                      {farther.length > 0 && (
+              <div className="farther">
+                <button type="button" className="farther__toggle" aria-expanded={showFarther}
+                  onClick={() => setShowFarther((v) => !v)}>
+                  <strong>Worth the drive:</strong> {farther.length} state championship{farther.length === 1 ? "" : "s"} &amp; national
+                  event{farther.length === 1 ? "" : "s"} farther than {f.radius} mi
+                  <span aria-hidden="true">{showFarther ? " ▴" : " ▾"}</span>
+                </button>
+                {showFarther && <div className="grid">{farther.map(card)}</div>}
               </div>
             )}
           </section>
