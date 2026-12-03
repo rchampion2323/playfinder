@@ -6,6 +6,8 @@ import TournamentCard from "./components/TournamentCard.jsx";
 import TournamentSheet from "./components/TournamentSheet.jsx";
 import TypeTiles from "./components/TypeTiles.jsx";
 import Tours from "./components/Tours.jsx";
+import HomePrompt from "./components/HomePrompt.jsx";
+import { REGION_BLURB } from "./data/region.js";
 import { PLACES } from "./data/places.js";
 import { PHOTO_CREDITS } from "./data/photoCredits.js";
 import * as storage from "./lib/storage.js";
@@ -49,11 +51,19 @@ export default function App() {
   const [locating, setLocating] = useState(false);
   const [locError, setLocError] = useState("");
   const [shown, setShown] = useState(PAGE);
+  const [askHome, setAskHome] = useState(false);
   const resultsRef = useRef(null);
 
   useEffect(() => {
     loadTournaments().then(setData).catch((e) => setError(e.message));
     storage.get("saved").then((s) => Array.isArray(s) && setSaved(s));
+    // First visit: ask where home is (unless the link already says, e.g. a shared search).
+    if (!new URLSearchParams(window.location.search).has("near")) {
+      storage.get("home").then((h) => {
+        if (h && h !== "skip" && PLACES.some((p) => p.id === h)) setF((prev) => ({ ...prev, near: h }));
+        else if (!h) setAskHome(true);
+      });
+    }
   }, []);
 
   useEffect(() => {
@@ -101,6 +111,8 @@ export default function App() {
   const openWithMiles = open ? { ...open, miles: origin ? milesBetween(origin, open) : null } : null;
   const tours = new Set(all.map((t) => t.tour)).size;
   const upcoming = all.filter((t) => (t.endDate || t.startDate) >= todayIso()).length;
+  const ageDays = data?.generatedAt ? Math.floor((Date.now() - new Date(data.generatedAt)) / 864e5) : 0;
+  const stale = data && !data.sample && ageDays >= 3;
 
   const card = (t) => (
     <TournamentCard key={t.id} t={t} saved={savedSet.has(t.id)}
@@ -135,6 +147,12 @@ export default function App() {
         </div>
       )}
 
+      {stale && (
+        <div className="banner" role="note">
+          <strong>Listings last refreshed {ageDays} days ago</strong> — some dates may have changed. Always confirm on the tour's own page.
+        </div>
+      )}
+
       {tab === "find" && (
         <main>
           <section className="hero">
@@ -148,7 +166,7 @@ export default function App() {
             <div className="wrap hero__content">
               <div className="hero__rule" />
               <h1>Junior golf tournaments<br />on the Gulf Coast</h1>
-              <p>Every junior tour in Alabama, Florida &amp; Mississippi — one search.</p>
+              <p>Every junior tournament around {REGION_BLURB} — plus the state events worth the drive.</p>
               <div className="hero__rule" />
               {data && (
                 <ul className="hero__stats">
@@ -169,7 +187,13 @@ export default function App() {
             <ResultsBar f={f} set={set} count={results.length} hasOrigin={!!origin} />
             {error && <div className="empty"><h3>Couldn't load tournaments</h3><p>{error}. Try refreshing.</p></div>}
             {!data && !error && <div className="grid">{[0, 1, 2].map((i) => <div className="skel" key={i} />)}</div>}
-            {data && results.length === 0 && (
+            {data && upcoming === 0 && (
+              <div className="empty">
+                <h3>Tournament schedules are being refreshed</h3>
+                <p>We don't have upcoming tournaments to show right now. Check back soon, or browse the tours directly under Tours &amp; ages.</p>
+              </div>
+            )}
+            {data && upcoming > 0 && results.length === 0 && (
               <div className="empty">
                 <h3>No tournaments match yet</h3>
                 <p>Try a wider distance, a longer time window, or fewer tournament types.</p>
@@ -221,6 +245,14 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      {askHome && (
+        <HomePrompt
+          onPick={(id) => { storage.set("home", id); set({ near: id }); setAskHome(false); }}
+          onUseLocation={() => { storage.set("home", "skip"); setAskHome(false); useLocation(); }}
+          onSkip={() => { storage.set("home", "skip"); setAskHome(false); }}
+        />
+      )}
 
       {openWithMiles && (
         <TournamentSheet t={openWithMiles} sample={data?.sample} saved={savedSet.has(openWithMiles.id)}

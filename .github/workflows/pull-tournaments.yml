@@ -5,8 +5,8 @@
 # site. Anything unusual is held back and listed in a "Tournaments to review"
 # issue instead of going live.
 #
-# Needs the repo secret ANTHROPIC_API_KEY. Optional repo variable SCAN_MODEL
-# (default claude-opus-5-5; claude-haiku-5-5 is far cheaper).
+# Needs the repo secret ANTHROPIC_API_KEY. Model: claude-haiku-5-5 by default;
+# override with the repo variable SCAN_MODEL or the "model" input when run by hand.
 #
 # Run it by hand: Actions → "Pull tournaments" → Run workflow. Running it on a
 # branch other than main commits the data to that branch (handy for filling a
@@ -20,6 +20,10 @@ on:
     inputs:
       only:
         description: "Only these sources (comma-separated ids, e.g. hjgt,sjgt). Blank = all."
+        required: false
+        default: ""
+      model:
+        description: "Claude model override (blank = scanner default, claude-haiku-5-5)"
         required: false
         default: ""
 
@@ -48,7 +52,7 @@ jobs:
         id: pull
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          SCAN_MODEL: ${{ vars.SCAN_MODEL }}
+          SCAN_MODEL: ${{ inputs.model || vars.SCAN_MODEL }}
           ONLY: ${{ inputs.only }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
@@ -57,8 +61,10 @@ jobs:
             exit 0
           fi
           [ -z "$SCAN_MODEL" ] && unset SCAN_MODEL
-          node scanner/pull.js ${ONLY:+--only=$ONLY}
-          cat scanner/output/summary.md >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          node scanner/pull.js ${ONLY:+--only=$ONLY} || status=$?
+          cat scanner/output/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $status
 
       - name: Commit data
         id: commit
@@ -103,3 +109,25 @@ jobs:
           else
             gh issue create --title "$title" --body "$body"
           fi
+
+      # A failed pull turns the run red (GitHub emails the repo owner) and opens or
+      # updates a "Tournament pull failing" issue; it is closed by the next good run.
+      - name: Report failure
+        if: failure() && steps.pull.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Tournament pull failing"
+          body="$(cat scanner/output/summary.md 2>/dev/null || echo 'The pull step failed; see the Actions run.')
+
+          Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          existing=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+
+      - name: Close failure issue
+        if: success() && steps.pull.outputs.skipped != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --state open --search "\"Tournament pull failing\" in:title" --json number --jq '.[0].number')
+          [ -n "$existing" ] && gh issue close "$existing" --comment "The latest pull succeeded." || true

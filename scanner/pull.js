@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { PULL_SOURCES, STATES, HORIZON_DAYS } from "./sources.js";
 import { validate, flags, slug } from "./normalize.js";
 import { geocode, saveGeocache } from "./geocode.js";
+import { classify } from "../src/data/region.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, "..");
@@ -59,7 +60,7 @@ if (!fixture && !process.env.ANTHROPIC_API_KEY) {
 }
 const { extractSource, MODEL } = fixture
   ? { MODEL: "fixture", extractSource: async (s) => {
-      if (fixture[s.id] === "error") throw new Error("fixture error");
+      if (typeof fixture[s.id] === "string") throw new Error(fixture[s.id] === "error" ? "fixture error" : fixture[s.id]);
       return { tournaments: fixture[s.id] || [], notes: "fixture", usage: {} };
     } }
   : await import("./extract.js");
@@ -78,6 +79,8 @@ const published = [];
 const held = [];
 const totals = { inputTokens: 0, outputTokens: 0, searches: 0, fetches: 0 };
 const pulledNames = new Set();
+let errored = 0;
+let fatal = null; // an account-level problem (no credit, bad key): stop and fail the run
 
 for (const source of sources) {
   process.stdout.write(`▸ ${source.name} … `);
@@ -87,13 +90,17 @@ for (const source of sources) {
     for (const k of Object.keys(totals)) totals[k] += usage[k] || 0;
 
     const kept = [];
-    let dropped = 0, heldHere = 0;
+    let dropped = 0, heldHere = 0, outside = 0;
     for (const raw of tournaments) {
       const v = validate(raw, source, today);
       if (!v.ok) { dropped++; continue; }
       const e = v.event;
       if (!STATES.includes(e.state) || rejected.has(e.id)) continue;
       Object.assign(e, (await geocode(e.city, e.state)) || { lat: null, lng: null });
+      // Outside PlayFinder's Gulf Coast definition (src/data/region.js)? Leave it out —
+      // unless we couldn't place it, in which case the review flag below catches it.
+      e.region = classify(e);
+      if (!e.region && e.lat != null) { outside++; continue; }
       e.lastVerified = new Date().toISOString();
       const why = flags(e, prevByName.get(`${source.name}|${slug(e.name)}`), today);
       if (why.length && !approved.has(e.id)) { held.push({ ...e, flags: why }); heldHere++; continue; }
@@ -110,22 +117,43 @@ for (const source of sources) {
     } else {
       published.push(...kept);
       sourceStatus.set(source.name, { name: source.name, ok: true, checked: new Date().toISOString(), count: kept.length, note: notes });
-      console.log(`✔ ${kept.length} published, ${heldHere} held, ${dropped} rejected`);
+      console.log(`✔ ${kept.length} published, ${heldHere} held, ${dropped} rejected, ${outside} outside the region`);
     }
     pulledNames.add(source.name);
   } catch (err) {
+    errored++;
+    const msg = String(err.message || err);
+    if (/credit balance|authentication_error|invalid x-api-key|permission_error|\b401\b/i.test(msg)) {
+      fatal = /credit balance/i.test(msg)
+        ? "The Anthropic account is out of credit. Add credit at console.anthropic.com → Billing (and consider auto-reload)."
+        : `The Anthropic API key was rejected (${msg.slice(0, 120)}). Check the ANTHROPIC_API_KEY repo secret.`;
+    }
     published.push(...before);
     sourceStatus.set(source.name, { name: source.name, ok: false, checked: new Date().toISOString(), count: before.length, note: String(err.message || err).slice(0, 300) });
     pulledNames.add(source.name);
     console.log(`✖ ${err.message} (kept ${before.length} previous)`);
+    if (fatal) break;
   }
+}
+
+// If the account is broken or every source failed, don't touch the published data:
+// fail the run loudly (red in Actions, email + issue) and keep the last good list live.
+if (fatal || (sources.length > 0 && errored === sources.length)) {
+  const why = fatal || "Every source failed to load — nothing was changed.";
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, "held.json"), "[]\n");
+  fs.writeFileSync(path.join(OUT, "summary.md"),
+    `### ❌ Tournament pull FAILED — ${today}\n\n${why}\n\nThe site keeps showing the last good data (from ${previous.generatedAt || "unknown"}).\n`);
+  console.error(`\n❌ ${why}`);
+  process.exit(1);
 }
 
 // Sources not read this run keep their previous records.
 for (const [name, list] of bySource) if (!pulledNames.has(name)) published.push(...list);
 
 const live = published
-  .filter((t) => (t.endDate || t.startDate) >= today && !rejected.has(t.id))
+  .map((t) => (t.region ? t : { ...t, region: classify(t) }))
+  .filter((t) => t.region && (t.endDate || t.startDate) >= today && !rejected.has(t.id))
   .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.name.localeCompare(b.name));
 
 const [inRate, outRate] = RATES[MODEL] || RATES["claude-opus-5-5"];
