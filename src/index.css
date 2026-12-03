@@ -254,3 +254,10 @@ button, input, select { font: inherit; color: inherit; }
 .home__pick select { padding: 12px; border: 1.5px solid var(--line); border-radius: 6px; font-weight: 700; background: #fff; }
 .home__pick .btn:disabled { opacity: .5; cursor: default; }
 .home__skip { margin: 16px 0 0; }
+
+/* "Worth the drive" — statewide events beyond the chosen distance, collapsed by default */
+.farther { margin-top: 28px; }
+.farther__toggle { width: 100%; text-align: left; background: #fff; border: 1.5px dashed #d9b45a; border-radius: var(--radius); padding: 14px 18px; font-size: .95rem; color: var(--ink-2); cursor: pointer; }
+.farther__toggle:hover { border-style: solid; }
+.farther__toggle strong { color: #8a5a00; }
+.farther .grid { margin-top: 14px; }
