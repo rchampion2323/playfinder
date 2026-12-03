@@ -3,29 +3,77 @@
     "lat": 26.5253,
     "lng": -80.0664
   },
+  "defuniak springs|FL": {
+    "lat": 30.721,
+    "lng": -86.1152
+  },
   "destin|FL": {
     "lat": 30.3935,
     "lng": -86.4958
+  },
+  "dothan|AL": {
+    "lat": 31.2232,
+    "lng": -85.3905
+  },
+  "foley|AL": {
+    "lat": 30.4066,
+    "lng": -87.6836
   },
   "fort walton beach|FL": {
     "lat": 30.4206,
     "lng": -86.6171
   },
+  "freeport|FL": {
+    "lat": 30.4982,
+    "lng": -86.136
+  },
+  "gulf shores|AL": {
+    "lat": 30.246,
+    "lng": -87.7008
+  },
+  "kissimmee|FL": {
+    "lat": 28.3047,
+    "lng": -81.4167
+  },
+  "miramar beach|FL": {
+    "lat": 30.3744,
+    "lng": -86.3586
+  },
   "mobile|AL": {
     "lat": 30.6944,
     "lng": -88.043
+  },
+  "pace|FL": {
+    "lat": 30.5994,
+    "lng": -87.1611
+  },
+  "panama city|FL": {
+    "lat": 30.1595,
+    "lng": -85.6598
   },
   "reunion|FL": {
     "lat": 28.2803,
     "lng": -81.6081
   },
+  "santa rosa beach|FL": {
+    "lat": 30.396,
+    "lng": -86.2288
+  },
   "sarasota|FL": {
     "lat": 27.3364,
     "lng": -82.5306
   },
+  "shalimar|FL": {
+    "lat": 30.4458,
+    "lng": -86.5791
+  },
   "sylacauga|AL": {
     "lat": 33.1732,
     "lng": -86.2516
+  },
+  "west palm beach|FL": {
+    "lat": 26.7153,
+    "lng": -80.0534
   },
   "winter garden|FL": {
     "lat": 28.5653,
