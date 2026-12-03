@@ -60,7 +60,7 @@ if (!fixture && !process.env.ANTHROPIC_API_KEY) {
 }
 const { extractSource, MODEL } = fixture
   ? { MODEL: "fixture", extractSource: async (s) => {
-      if (fixture[s.id] === "error") throw new Error("fixture error");
+      if (typeof fixture[s.id] === "string") throw new Error(fixture[s.id] === "error" ? "fixture error" : fixture[s.id]);
       return { tournaments: fixture[s.id] || [], notes: "fixture", usage: {} };
     } }
   : await import("./extract.js");
@@ -79,6 +79,8 @@ const published = [];
 const held = [];
 const totals = { inputTokens: 0, outputTokens: 0, searches: 0, fetches: 0 };
 const pulledNames = new Set();
+let errored = 0;
+let fatal = null; // an account-level problem (no credit, bad key): stop and fail the run
 
 for (const source of sources) {
   process.stdout.write(`▸ ${source.name} … `);
@@ -119,11 +121,31 @@ for (const source of sources) {
     }
     pulledNames.add(source.name);
   } catch (err) {
+    errored++;
+    const msg = String(err.message || err);
+    if (/credit balance|authentication_error|invalid x-api-key|permission_error|\b401\b/i.test(msg)) {
+      fatal = /credit balance/i.test(msg)
+        ? "The Anthropic account is out of credit. Add credit at console.anthropic.com → Billing (and consider auto-reload)."
+        : `The Anthropic API key was rejected (${msg.slice(0, 120)}). Check the ANTHROPIC_API_KEY repo secret.`;
+    }
     published.push(...before);
     sourceStatus.set(source.name, { name: source.name, ok: false, checked: new Date().toISOString(), count: before.length, note: String(err.message || err).slice(0, 300) });
     pulledNames.add(source.name);
     console.log(`✖ ${err.message} (kept ${before.length} previous)`);
+    if (fatal) break;
   }
+}
+
+// If the account is broken or every source failed, don't touch the published data:
+// fail the run loudly (red in Actions, email + issue) and keep the last good list live.
+if (fatal || (sources.length > 0 && errored === sources.length)) {
+  const why = fatal || "Every source failed to load — nothing was changed.";
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, "held.json"), "[]\n");
+  fs.writeFileSync(path.join(OUT, "summary.md"),
+    `### ❌ Tournament pull FAILED — ${today}\n\n${why}\n\nThe site keeps showing the last good data (from ${previous.generatedAt || "unknown"}).\n`);
+  console.error(`\n❌ ${why}`);
+  process.exit(1);
 }
 
 // Sources not read this run keep their previous records.

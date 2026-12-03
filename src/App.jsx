@@ -111,6 +111,8 @@ export default function App() {
   const openWithMiles = open ? { ...open, miles: origin ? milesBetween(origin, open) : null } : null;
   const tours = new Set(all.map((t) => t.tour)).size;
   const upcoming = all.filter((t) => (t.endDate || t.startDate) >= todayIso()).length;
+  const ageDays = data?.generatedAt ? Math.floor((Date.now() - new Date(data.generatedAt)) / 864e5) : 0;
+  const stale = data && !data.sample && ageDays >= 3;
 
   const card = (t) => (
     <TournamentCard key={t.id} t={t} saved={savedSet.has(t.id)}
@@ -142,6 +144,12 @@ export default function App() {
       {data?.sample && (
         <div className="banner" role="note">
           <strong>Preview with sample data</strong> — these tournaments are made up. Real schedules appear after the first daily pull.
+        </div>
+      )}
+
+      {stale && (
+        <div className="banner" role="note">
+          <strong>Listings last refreshed {ageDays} days ago</strong> — some dates may have changed. Always confirm on the tour's own page.
         </div>
       )}
 
@@ -179,7 +187,13 @@ export default function App() {
             <ResultsBar f={f} set={set} count={results.length} hasOrigin={!!origin} />
             {error && <div className="empty"><h3>Couldn't load tournaments</h3><p>{error}. Try refreshing.</p></div>}
             {!data && !error && <div className="grid">{[0, 1, 2].map((i) => <div className="skel" key={i} />)}</div>}
-            {data && results.length === 0 && (
+            {data && upcoming === 0 && (
+              <div className="empty">
+                <h3>Tournament schedules are being refreshed</h3>
+                <p>We don't have upcoming tournaments to show right now. Check back soon, or browse the tours directly under Tours &amp; ages.</p>
+              </div>
+            )}
+            {data && upcoming > 0 && results.length === 0 && (
               <div className="empty">
                 <h3>No tournaments match yet</h3>
                 <p>Try a wider distance, a longer time window, or fewer tournament types.</p>
