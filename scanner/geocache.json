@@ -3,6 +3,10 @@
     "lat": 26.5253,
     "lng": -80.0664
   },
+  "bradenton|FL": {
+    "lat": 27.4989,
+    "lng": -82.5748
+  },
   "championsgate|FL": {
     "lat": 28.2617,
     "lng": -81.6184
@@ -46,6 +50,10 @@
   "mobile|AL": {
     "lat": 30.6944,
     "lng": -88.043
+  },
+  "orlando|FL": {
+    "lat": 28.5383,
+    "lng": -81.3792
   },
   "pace|FL": {
     "lat": 30.5994,

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T19:18:00.123Z",
+ "generatedAt": "2026-12-05T18:54:34.533Z",
  "sample": false,
  "states": [
   "AL",
@@ -11,244 +11,159 @@
   {
    "name": "AJGA",
    "ok": true,
-   "checked": "2026-12-04T19:17:00.379Z",
-   "count": 0,
-   "note": "Read the AJGA 2026 schedule page (cached with a December/Nevada filter, so it showed only four Las Vegas events) and the 2027 schedule page (FL, AL, LA and MS filters did not apply). The 2027 list has no date column values, and its only AL/FL/LA/MS entry, The Nelly Invitational in Bradenton FL, has an event page that shows application and payment deadlines but no tournament start date, so no date could be verified. No target-state tournament was confirmed with a date, so nothing is reported."
+   "checked": "2026-12-05T18:53:50.150Z",
+   "count": 1,
+   "note": "Read the 2026 schedule (filtered to December/Nevada, so no Gulf-state events were visible) and the 2027 schedule (first page of results only; the \"Load More\" list was not retrieved, so the list is incomplete). The only Gulf-state event on the visible pages is The Nelly Invitational (Bradenton, FL). Its event page gives ages 12-19 and a fee but no start date; the Schedule of Events subpage lists Friday January 8 (registration/practice) through Monday January 11, 2027, with rounds Jan 9-11. Days of the week match 2027. The listed application deadline is 11/24 with no year shown, and I could not confirm whether registration is still open, so status is unknown. Coverage of AL, MS, LA and the Panhandle is incomplete because I could not load the full 2027 list."
   },
   {
    "name": "Alabama Golf Association",
    "ok": true,
-   "checked": "2026-12-04T19:14:22.961Z",
+   "checked": "2026-12-05T18:51:32.911Z",
    "count": 0,
-   "note": "The schedule page https://www.alabamagolf.org/championships could not be fetched (two attempts failed). Searches surfaced only AGA pages for 2026 events that have already passed (Boys State Junior, June 29-July 2, 2026; 13 & Under, July 21-22, 2026) and older 2024-2025 calendars, none of them in the Gulf Coast or a qualifying state-championship window after 2026-12-04. No upcoming junior event could be verified from a page I read, so the list is empty. Re-run once the schedule page is reachable."
+   "note": "The schedule page https://www.alabamagolf.org/championships could not be fetched (two attempts failed with a connection error, and the site root was not accessible). Search results only surfaced 2026 AGA events (Anniston girls' state junior June 8-10, Huntsville boys' state junior June 30-July 2, Bessemer 13 & Under July 21-22, Jasper Junior PGA June 16-17), all of which started before today (2026-12-05). No upcoming event within the window was verified on an AGA page, so nothing is reported."
   },
   {
    "name": "Dixie Section PGA",
    "ok": true,
-   "checked": "2026-12-04T19:15:58.700Z",
+   "checked": "2026-12-05T18:52:56.184Z",
    "count": 0,
-   "note": "The dixie.pga.com homepage returned a cached 2015 snapshot with no current junior listings, and the /tournaments and /schedule paths were not fetchable. The current section schedule appears on the alnwflpga.bluegolf.com site; its 2026 listing (from search snippets, since the full page was blocked) showed only events from June through late August 2026, all before today's date, and no junior event dated between 2026-12-04 and 2027-12-04. No qualifying tournament could be verified, so the list is empty."
+   "note": "The Dixie Section PGA homepage returned only a cached March 2015 snapshot, and the schedule URLs I tried could not be fetched because they were not in the conversation. Searches surfaced the Alabama-NW Florida PGA BlueGolf schedules for 2022 through 2026, but every dated junior event there (the 2026 Junior PGA Championship at Musgrove CC, Jun 16-17, 2026, and the rest) falls before today's date. I found no dated 2026-12-05 to 2027-12-05 junior event in AL, FL, MS, or LA, so nothing is reported."
   },
   {
    "name": "Drive, Chip & Putt",
    "ok": true,
-   "checked": "2026-12-04T19:17:10.799Z",
+   "checked": "2026-12-05T18:53:59.641Z",
    "count": 0,
-   "note": "The organization's schedule page (https://www.drivechipandputt.com/registration) failed to load on two attempts, and the site root could not be fetched either. I did not read any tournament dates from the organization's own pages, so nothing is reported. Search results from other PGA section sites were not used because they are not this organization's schedule."
+   "note": "The schedule page https://www.drivechipandputt.com/registration failed to load on two fetch attempts, so I could not read any tournament dates from it. A web search surfaced state and regional PGA pages for Drive, Chip & Putt local qualifiers (for example, Alabama events in June through August 2026), but those are not pages of this organization, so I did not report them."
   },
   {
    "name": "Emerald Coast Junior Golf Tour",
    "ok": true,
-   "checked": "2026-12-04T19:12:49.008Z",
+   "checked": "2026-12-05T18:50:07.196Z",
    "count": 15,
-   "note": "The listed domain (emeraldcoastjuniorgolftour.com) returned a permission error. I read the tour's official schedule at https://www.ecjrgolftour.com/schedule (the tour's own site, found via search) for dates, venues and registration status. Ages are tour-wide 8-18 from an FSGA listing, except the Kelly Plantation event (15-18 per its title); per-event ages, fees and deadlines were not checked on individual event pages and are left null. Excluded: Enterprise CC Junior Classic (inland Enterprise, AL, not a qualifier) and the Emerald Coast Amateur (Jan 4-5, 2027; not confirmed as a junior event)."
+   "note": "The listed domain (emeraldcoastjuniorgolftour.com) returned a permission error, so I used the tour's live schedule at ecjrgolftour.com/Tournament, which lists 2027 events from January 4 to August 29. I read four event pages (Winter Championship, Gulf Shores, Kelly Plantation, and the Emerald Coast Amateur, which I excluded as not a junior event). For the other events, dates, venues, and locations come from the schedule page only, and ages are the tour's published 8-18 range from the FSGA listing, so verify age divisions and fees on each event page before travel."
   },
   {
    "name": "FCWT Junior Golf Tour",
    "ok": true,
-   "checked": "2026-12-04T19:16:30.467Z",
+   "checked": "2026-12-05T18:53:15.064Z",
    "count": 0,
-   "note": "The fcwtgolf.com homepage I fetched is a 2014-2015 template and has no schedule listing or links to individual events. My searches found only older FCWT schedules (bluegolf pages and press releases from 2013-2017) with no year or with past years, and nothing for the 2026-2027 season. The only FSGA/FJT events I saw are not FCWT events, so I excluded them. No upcoming FCWT tournament in AL, FL, MS, or LA could be verified, so the list is empty."
+   "note": "The FCWT homepage (fcwtgolf.com) only shows a 2014-2015 season banner and a \"Junior Golf Tournament Schedule\" link with no listed events or URL I could follow. A search returned only older FCWT pages (2013-2018 events) and a fcwt.bluegolf.com schedule page that I could not open (access denied). I could not read any dated 2026-2027 FCWT tournament in the Gulf Coast or AL/FL/MS/LA window, so nothing is reported."
   },
   {
    "name": "FSGA / Florida Junior Tour",
    "ok": true,
-   "checked": "2026-12-04T19:14:16.225Z",
+   "checked": "2026-12-05T18:51:27.117Z",
    "count": 0,
-   "note": "The FSGA schedule page (fsga.org/juniors) could not be fetched, and neither could the Juniors - FJT details page on fsga.org. Search snippets from fsga.org showed only 2026 events dated before today (Sept-Oct 2026 FJT events in Florida's interior and east/southwest coasts), and no 2027 junior event on an FSGA page falling in the Dec 4, 2026 to Dec 4, 2027 window in the Gulf Coast or state-championship categories. Third-party amateurgolf.com listings show 2027 FSGA junior championships (Florida Junior Amateur Match Play in St. Augustine, Junior Team Championship at Sandridge Dunes in Vero Beach), but those are not on the organization's pages, so I did not report them."
+   "note": "The FSGA schedule page (https://www.fsga.org/juniors) failed to load on two fetch attempts, so I could not read it. I found FSGA pages via search only: an FSGA tournament category page listing 2026 FJT events (all dated before 2026-12-05, none in the Gulf Coast or state-championship categories within the window) and older 2024/2025 FJT schedule PDFs. No FSGA/FJT event dated within 2026-12-05 to 2027-12-05 could be verified, so the list is empty. Other tours' 2027 pages (e.g., Emerald Coast Junior Golf Tour) were seen in search results but are not this organization's schedule and were not reported."
   },
   {
    "name": "Gulf States PGA",
    "ok": true,
-   "checked": "2026-12-04T19:16:04.719Z",
+   "checked": "2026-12-05T18:53:04.958Z",
    "count": 0,
-   "note": "Fetching https://gulfstates.pga.com returned \"You don't have permission to access this domain,\" so the Gulf States PGA schedule could not be read. A follow-up attempt on a different path was rejected because that URL had not appeared in the task. The web search results came from third-party sites (juniorgolfhub, bluegolf, mytournav) and not from Gulf States PGA pages, so I did not report any of them."
+   "note": "The Gulf States PGA schedule page (gulfstates.pga.com) returned \"You don't have permission to access this domain,\" so I could not read it. I read only search snippets from the organization's tournament platform (gulfpga.bluegolf.com) and gspga.com. Every junior event dated there in 2026 (Jun 24-25 boys and girls championships) had already passed by 2026-12-05, and no 2027 Gulf States PGA junior dates appeared, so I am reporting no tournaments. The schedule page itself needs to be checked directly before this result is relied on."
   },
   {
    "name": "HJGT (Hurricane Junior Golf Tour)",
    "ok": true,
-   "checked": "2026-12-04T19:14:02.818Z",
+   "checked": "2026-12-05T18:51:13.709Z",
    "count": 4,
-   "note": "Read the HJGT schedule page, then the Alabama and Florida state pages. Alabama lists no upcoming events. Florida lists five upcoming national championships in the Orlando area (ChampionsGate and Kissimmee) with dates shown as \"December 4\" and \"December 5 – 6\" (no year, so 2026 is used). The Florida page says \"See All 8 Upcoming Invitationals,\" but I did not open that list, so events beyond these five may be missing. Fees, registration deadlines, and open/closed status are not shown on the state page, so I left them null or unknown. Ages come from division names; the girls' events use the site's general 8-18 age range."
+   "note": "Read the HJGT schedule page and the Alabama and Florida state pages. Alabama shows no upcoming events posted. The Florida page lists four national championship events on Dec 5-6 (no year printed; 2026 is the next occurrence). Individual event pages were blocked after the first, so fees, holes, registration deadlines and status are unverified. Ages are inferred from the division names printed on the listings. No Mississippi page was provided. Dec 4 events fall before today and were excluded."
   },
   {
    "name": "IJGT (International Junior Golf Tour)",
    "ok": true,
-   "checked": "2026-12-04T19:13:17.973Z",
+   "checked": "2026-12-05T18:50:30.518Z",
    "count": 0,
-   "note": "The IJGT home page (ijgt.com) loaded but its schedule link (bluegolf.ijgt.com/bluegolf/ijgt23/schedule/index.htm) failed on two attempts, and the ijgt22 schedule link returned a permission error, so no official schedule dates were read. Third-party listings (roadmap.golf, bluegolf.com) show IJGT events only in Howey-in-the-Hills, FL, far from the Gulf Coast, and their dates conflict (e.g., Fall Series #6 as Dec 4–5 vs. Dec 3–4), so none were verified and none are reported."
+   "note": "Read the ijgt.com home page, which links to the schedule on bluegolf.ijgt.com (ijgt23 and ijgt22 schedule pages). Both returned \"You don't have permission to access this domain,\" so no event dates, ages, or locations could be read. The only other page reached, the Champions Corner (ijgt.com/champs/), shows April 1-2, 2023 results only, which are past events. No upcoming tournaments could be verified, so the list is empty."
   },
   {
    "name": "Junior Orange Bowl",
    "ok": true,
-   "checked": "2026-12-04T19:18:00.118Z",
+   "checked": "2026-12-05T18:54:34.527Z",
    "count": 0,
-   "note": "The schedule page https://jrorangebowl.org could not be fetched (tried https and http). I read the organization's events calendar (juniororangebowl.org/events-calendar), which lists only past golf dates (Jan 2026), and its golf page (juniororangebowl.org/golf), which shows January 3 - 6, 2027 at Biltmore Golf Course, Coral Gables, FL. That page does not state an age limit or entry fee/deadline; the 18-and-under cutoff comes from third-party listings I saw in search results, not from the organization's page, and status is unknown because no registration information was published."
+   "note": "The jrorangebowl.org schedule URL failed to load twice; I read the same organization's golf page at juniororangebowl.org/golf instead, which lists one upcoming event (January 3-6, 2027, Biltmore Golf Course, Coral Gables). The page does not publish an age limit, entry fee, registration deadline, or hole count, so those are null; the under-19 eligibility rule appeared only on a third-party site, which I did not use for the record."
   },
   {
    "name": "Louisiana Golf Association",
    "ok": true,
-   "checked": "2026-12-04T19:14:52.217Z",
+   "checked": "2026-12-05T18:51:59.969Z",
    "count": 0,
-   "note": "Read the LGA home page, the 2026 championship schedule (lgagolf.org/2026-lga-schedule/), and the 2027 schedule announcement on blog.lgagolf.org (posted 11/30/2026). The 2026 junior championships (July 8-10, 2026) are already past. The 2027 announcement lists the 70th Louisiana Junior Amateur and 62nd Girls' Junior Amateur (July 7-9, Ellendale CC, Houma) and the U.S. Junior and U.S. Girls Junior qualifiers (June 28, English Turn). The page does not list age limits, city, fees, or registration deadlines for these events, and the 2027 USGA qualifier and schedule pages could not be fetched, so those fields are left empty."
+   "note": "Read the LGA home page, the 2026 championship schedule (all 2026 events are already past as of 2026-12-05), and the 2027 schedule announcement on blog.lgagolf.org, which is the only source for upcoming 2027 events. The 2027 announcement gives dates, sites, and the USGA junior qualifiers but no age limits, fees, registration deadlines, or entry pages, so those are left null/empty rather than filled from prior years. Only the Louisiana Junior Amateur (boys and girls) and the two USGA junior qualifiers are included; Houma and New Orleans-area Louisiana events fall within the state-championship/qualifier criteria. The English Turn city is not stated on the page, so it is left blank."
   },
   {
    "name": "Mississippi Golf Association",
    "ok": true,
-   "checked": "2026-12-04T19:14:56.162Z",
+   "checked": "2026-12-05T18:52:06.105Z",
    "count": 0,
-   "note": "Fetched https://www.msgolf.org, the only page given. It is a single-event site for a National MS Society fundraiser (Stoney Creek Golf Club, May 4, 2026), not a Mississippi Golf Association junior schedule. It has no junior tournament listings, and the page has no links to a schedule or event pages that I could follow."
+   "note": "I read the home page at https://www.msgolf.org. It describes a single National MS Society fundraiser golf event (Stoney Creek Golf Club, May 4, 2026, North Carolina-related), with no junior tournaments, no schedule of junior events, and no Mississippi-specific content. I could not reach any other schedule page, since the site offered no links to one and I was not permitted to fetch an unlisted URL. No junior tournaments could be verified."
   },
   {
    "name": "NB3 Junior Golf National Championship",
    "ok": true,
-   "checked": "2026-12-04T19:17:24.345Z",
+   "checked": "2026-12-05T18:54:09.931Z",
    "count": 0,
-   "note": "The NB3 schedule page (https://www.nb3jgnc.com) returned a permission error and could not be read. I reported the 2026 Louisiana national championship from the PR Newswire release (2026 dates, venue, and city), and the 2025 Coushatta page for the ages 10-18 eligibility. The 2026 age range, fees, and registration deadline were not confirmed for 2026."
+   "note": "The schedule page https://www.nb3jgnc.com could not be fetched (access denied), so no tournaments were verified on the organization's pages. A search surfaced a third-party PRNewswire release listing Koasati Pines at Coushatta (Kinder, LA) for Nov 1-3 and Nov 6-8, 2026, but that is not the organization's page, so it was not reported."
   },
   {
    "name": "North Florida PGA Junior Tour",
    "ok": true,
-   "checked": "2026-12-04T19:13:24.330Z",
+   "checked": "2026-12-05T18:50:39.033Z",
    "count": 0,
-   "note": "The schedule page https://nfpga.pga.com could not be fetched; the tool returned \"You don't have permission to access this domain.\" A web search turned up only older schedules from different domains (nfjgf.bluegolf.com and nflapga.bluegolf.com), none tied to nfpga.pga.com. Those listings show no year, so I could not confirm any date falls within 2026-12-04 to 2027-12-04. Their events are also mostly Jacksonville/St. Augustine area, which is not Gulf Coast and not a state championship. No tournaments reported; the schedule needs to be checked directly."
+   "note": "Fetching https://nfpga.pga.com returned \"You don't have permission to access this domain,\" so the official schedule page could not be read. A web search surfaced only older archived schedules from other organizers (NFJG Tour bluegolf pages, a North Florida PGA bluegolf page with 2020-era dates, and nfjg.org showing 2026-2027 series windows without event listings). None of those events is verifiably upcoming as of 2026-12-05, and none is on the Gulf Coast or a state/national championship in AL, FL Panhandle, MS, or LA, so nothing was reported."
   },
   {
    "name": "Optimist Junior Golf",
    "ok": true,
-   "checked": "2026-12-04T19:17:33.728Z",
+   "checked": "2026-12-05T18:54:17.059Z",
    "count": 0,
-   "note": "The Optimist schedule page (https://www.optimist.org/member/junior-golf) failed to load on two fetch attempts, and a site search did not surface its contents. Other sites (Emerald Coast Junior Golf Tour, Jimmy Green Tour, AJGO) list some Gulf Coast events, but they are not Optimist pages, so none were reported. The list is empty because no Optimist schedule could be read."
+   "note": "The schedule page https://www.optimist.org/member/junior-golf could not be fetched (two attempts failed), so I could not read its schedule. Search results only showed 2026 Optimist pages (the Doral national championship, July 2026, already past) and a third-party aggregator listing a 2027 Doral date, which I did not treat as verified because it is not an Optimist page. No Gulf Coast or AL/FL/MS/LA state-championship event with a verified date in the window was found, so nothing is reported."
   },
   {
    "name": "PKB Girls Golf Tour",
    "ok": true,
-   "checked": "2026-12-04T19:16:49.910Z",
+   "checked": "2026-12-05T18:53:21.541Z",
    "count": 0,
-   "note": "Read the PKBGT home page, the Upcoming Events schedule (full list), and the state-filtered views for Alabama and Florida. No upcoming events in AL, FL, MS, or LA qualify: the schedule's upcoming events are all in NC, SC, GA, or VA; the Alabama view shows none; the Florida view lists only an Orlando LPGA qualifier (not Gulf Coast, not a championship) and a June \"FL Regional Final\" at Indian Spring CC with no year printed, so I could not verify its date and left it out. Mississippi and Louisiana have no state entries on the site."
+   "note": "Read the PKBGT home page, the Upcoming Events schedule (schedule.php), and the printable schedule (event_print.php, which returned only a legend with no events). Every upcoming event on the schedule page is in NC, SC, GA, or VA, so none fall in AL, FL, MS, or LA within the date window. No tournaments were reported."
   },
   {
    "name": "Press Thornton Future Masters",
    "ok": true,
-   "checked": "2026-12-04T19:17:42.438Z",
+   "checked": "2026-12-05T18:54:23.859Z",
    "count": 0,
-   "note": "I read the homepage (https://www.futuremasters.org, canonicalized to futuremasters.org) and its only post, \"Hello world!\". Neither contains a tournament schedule, dates, ages, or locations; the homepage is a WordPress placeholder. A guessed /schedule/ URL was rejected as not provided, so I could not read a schedule page. No tournaments could be verified."
+   "note": "Fetched the homepage (https://www.futuremasters.org, served as futuremasters.org) and its only linked post, \"Hello world!\". Neither contains a tournament schedule, event dates, ages, or locations; the site appears to be an unpopulated WordPress placeholder. No tournaments could be verified, so none are reported."
   },
   {
    "name": "SJGT (Southeastern Junior Golf Tour)",
    "ok": true,
-   "checked": "2026-12-04T19:13:46.110Z",
+   "checked": "2026-12-05T18:50:54.707Z",
    "count": 0,
-   "note": "Fetched https://www.sjgt.com/schedule.aspx (Page Not Found) and https://sjgt.com/ (homepage, which links to the tournaments schedule). The schedule itself, at sjgt.bluegolf.com (sjgt26/sjgt27 schedule pages), returned \"You don't have permission to access this domain\" on every attempt, so no tournament dates, ages, or locations could be read. Nothing reported; the schedule needs to be checked directly before any entries are added."
+   "note": "The schedule URL https://www.sjgt.com/schedule.aspx returns \"Page Not Found\". The homepage at sjgt.com links to the tournament schedule on sjgt.bluegolf.com (sjgt26 and sjgt27 paths), and both returned \"You don't have permission to access this domain,\" so no tournament dates or locations could be read. No tournaments are reported because none could be verified."
   },
   {
    "name": "South Florida PGA Junior Tour",
    "ok": true,
-   "checked": "2026-12-04T19:13:34.166Z",
+   "checked": "2026-12-05T18:50:48.085Z",
    "count": 0,
-   "note": "The assigned schedule page (https://sfpga.pga.com) returned \"You don't have permission to access this domain,\" so I could not read it. A search surfaced schedule pages on a different host (sflpgajr.bluegolf.com) with mixed 2024–2026 listings; I did not treat those as the assigned source. Every event listed there is in South Florida (Palm Beach, Broward, Collier, Lee, Martin, Okeechobee-area cities), outside the Panhandle, and none is a state, national, or qualifier event in AL, FL Panhandle, MS, or LA, so none qualifies even if those pages were accepted."
+   "note": "The official schedule at https://sfpga.pga.com returned \"You don't have permission to access this domain\" on both the root and trailing-slash URLs, so I could not read it. Search results came from a third-party BlueGolf mirror (sflpgajr.bluegolf.com) with mixed 2024/2025/2026 listings and dates without years; I did not treat those as verified. Every event in those listings is in South Florida or Southwest Florida (Palm Beach, Boca Raton, Naples, Fort Myers, Stuart, etc.), none is on the Florida Panhandle, Mobile/Baldwin County, coastal Mississippi, or New Orleans/Baton Rouge, and the regional tour championships (e.g., SFPGA Tour Championship, South Florida Jr. PGA Championship) are not state championships. No tournament met the criteria, so the list is empty."
   },
   {
    "name": "US Kids Golf",
    "ok": true,
-   "checked": "2026-12-04T19:15:32.077Z",
+   "checked": "2026-12-05T18:52:26.099Z",
    "count": 0,
-   "note": "The uskidsgolf.com find-a-tour page would not load, so I used the tournaments.uskidsgolf.com pages for the Mobile and Gulf Coast local tours and the 2026 and 2027 state schedule. Not verified: the Emerald Coast, Panama City, Central Mississippi and Baldwin County tour pages, which I did not reach before the fetch budget ran out. The Gulf Coast local tour's fall 2026 events all fall before today, so none are listed. Ages, fees and holes are not published on these pages, so they are null, and gender is coded coed because the pages do not split divisions."
+   "note": "The US Kids Golf schedule page failed to load twice. I used the Mobile Local Tour page on tournaments.uskidsgolf.com, which lists each event date and registration window. Gulf Coast (LA) Local Tour events all fall before today, and the 2026 Gulf Coast State Invitational (Sept) is past. I found no verified upcoming 2026-27 state invitational dates in AL/FL/MS/LA, so none are reported. Per-event cities, fees and divisions are not published on that page."
   },
   {
    "name": "USGA Championship Qualifying",
    "ok": true,
-   "checked": "2026-12-04T19:12:57.030Z",
+   "checked": "2026-12-05T18:50:14.911Z",
    "count": 0,
-   "note": "The USGA schedule page (https://www.usga.org/championships.html) failed to load on two attempts, so I could not read its schedule. Searches surfaced only 2027 U.S. Junior Amateur (Chambers Bay, WA) and Girls' Junior qualifier pages for other states (e.g., Ohio, Texas), none in AL, FL, MS, or LA, and no qualifier dates for those states were found. Reporting no tournaments; the list should be rechecked once the USGA page is accessible."
+   "note": "The USGA schedule page (https://www.usga.org/championships.html) could not be accessed on two attempts, so I could not read any dates from it. Search results surfaced third-party pages (AmateurGolf, NOGA, FSGA) listing 2027 U.S. Junior Amateur qualifying sites, including Eagle Trace and Heathrow Country Club in Florida, but none showed a qualifying date for those Florida sites, and they are not USGA pages, so I reported nothing from them. Re-run once the USGA page is reachable."
   }
  ],
  "tournaments": [
-  {
-   "id": "hjgt--adult-child-national-championship-girls-14-18-girls-u13-pres--2026-12-04",
-   "name": "Adult-Child National Championship (Girls 14-18/Girls U13) presented by Foresight Sports",
-   "tour": "HJGT",
-   "source": "HJGT (Hurricane Junior Golf Tour)",
-   "startDate": "2026-12-04",
-   "endDate": "2026-12-04",
-   "venue": "Orange Lake Resort and Country Club – The Reserve – West Village",
-   "city": "Kissimmee",
-   "state": "FL",
-   "ageMin": 8,
-   "ageMax": 18,
-   "gender": "girls",
-   "type": "national",
-   "divisions": [
-    "Girls 14-18",
-    "Girls U13"
-   ],
-   "holes": null,
-   "feeAmount": null,
-   "registrationCloses": null,
-   "status": "unknown",
-   "entryUrl": "https://tournaments.hjgt.org/Tournament/TournamentDetails?TID=32756",
-   "sourceUrl": "https://www.hjgt.org/tournament-locations/florida/",
-   "lat": 28.3047,
-   "lng": -81.4167,
-   "region": "statewide",
-   "lastVerified": "2026-12-04T19:14:02.818Z"
-  },
-  {
-   "id": "hjgt--adult-child-national-championship-boys-12-13-presented-by-fo--2026-12-04",
-   "name": "Adult-Child National Championship Boys 12-13 presented by Foresight Sports",
-   "tour": "HJGT",
-   "source": "HJGT (Hurricane Junior Golf Tour)",
-   "startDate": "2026-12-04",
-   "endDate": "2026-12-04",
-   "venue": "Orange Lake Resort and Country Club – The Legends – East Village",
-   "city": "Kissimmee",
-   "state": "FL",
-   "ageMin": 12,
-   "ageMax": 13,
-   "gender": "boys",
-   "type": "national",
-   "divisions": [
-    "Boys 12-13"
-   ],
-   "holes": null,
-   "feeAmount": null,
-   "registrationCloses": null,
-   "status": "unknown",
-   "entryUrl": "https://tournaments.hjgt.org/Tournament/TournamentDetails?TID=32755",
-   "sourceUrl": "https://www.hjgt.org/tournament-locations/florida/",
-   "lat": 28.3047,
-   "lng": -81.4167,
-   "region": "statewide",
-   "lastVerified": "2026-12-04T19:14:02.818Z"
-  },
-  {
-   "id": "hjgt--adult-child-national-championship-boys-16-18-2nd-5th-places---2026-12-04",
-   "name": "Adult/Child National Championship Boys 16-18 (2nd-5th places) presented by Foresight Sports",
-   "tour": "HJGT",
-   "source": "HJGT (Hurricane Junior Golf Tour)",
-   "startDate": "2026-12-04",
-   "endDate": "2026-12-04",
-   "venue": "ChampionsGate Golf Resort – International",
-   "city": "ChampionsGate",
-   "state": "FL",
-   "ageMin": 16,
-   "ageMax": 18,
-   "gender": "boys",
-   "type": "national",
-   "divisions": [
-    "Boys 16-18"
-   ],
-   "holes": null,
-   "feeAmount": null,
-   "registrationCloses": null,
-   "status": "unknown",
-   "entryUrl": "https://tournaments.hjgt.org/Tournament/TournamentDetails?TID=32757",
-   "sourceUrl": "https://www.hjgt.org/tournament-locations/florida/",
-   "lat": 28.2617,
-   "lng": -81.6184,
-   "region": "statewide",
-   "lastVerified": "2026-12-04T19:14:02.818Z"
-  },
   {
    "id": "hjgt--national-championship-girls-14-18-girls-u13-presented-by-for--2026-12-05",
    "name": "National Championship (Girls 14-18/Girls U13) presented by Foresight Sports",
@@ -264,8 +179,8 @@
    "gender": "girls",
    "type": "national",
    "divisions": [
-    "Girls 14-18",
-    "Girls U13"
+    "Girls U13",
+    "Girls 14-18"
    ],
    "holes": null,
    "feeAmount": null,
@@ -276,38 +191,161 @@
    "lat": 28.3047,
    "lng": -81.4167,
    "region": "statewide",
-   "lastVerified": "2026-12-04T19:14:02.818Z"
+   "lastVerified": "2026-12-05T18:51:13.127Z"
+  },
+  {
+   "id": "hjgt--national-championship-boys-12-13-presented-by-foresight-spor--2026-12-05",
+   "name": "National Championship Boys 12-13 presented by Foresight Sports",
+   "tour": "HJGT",
+   "source": "HJGT (Hurricane Junior Golf Tour)",
+   "startDate": "2026-12-05",
+   "endDate": "2026-12-06",
+   "venue": "Orange Lake Resort and Country Club – The Legends – East Village",
+   "city": "Kissimmee",
+   "state": "FL",
+   "ageMin": 12,
+   "ageMax": 13,
+   "gender": "boys",
+   "type": "national",
+   "divisions": [
+    "Boys 12-13"
+   ],
+   "holes": null,
+   "feeAmount": null,
+   "registrationCloses": null,
+   "status": "unknown",
+   "entryUrl": "https://tournaments.hjgt.org/Tournament/TournamentDetails?TID=32748",
+   "sourceUrl": "https://www.hjgt.org/tournament-locations/florida/",
+   "lat": 28.3047,
+   "lng": -81.4167,
+   "region": "statewide",
+   "lastVerified": "2026-12-05T18:51:13.127Z"
+  },
+  {
+   "id": "hjgt--national-championship-boys-14-15-and-b16-18-11th-15th-places--2026-12-05",
+   "name": "National Championship Boys 14-15 and B16-18 (11th–15th Places) presented by Foresight Sports",
+   "tour": "HJGT",
+   "source": "HJGT (Hurricane Junior Golf Tour)",
+   "startDate": "2026-12-05",
+   "endDate": "2026-12-06",
+   "venue": "Hawk's Landing Golf Club",
+   "city": "Orlando",
+   "state": "FL",
+   "ageMin": 14,
+   "ageMax": 18,
+   "gender": "boys",
+   "type": "national",
+   "divisions": [
+    "Boys 14-15",
+    "Boys 16-18"
+   ],
+   "holes": null,
+   "feeAmount": null,
+   "registrationCloses": null,
+   "status": "unknown",
+   "entryUrl": "https://tournaments.hjgt.org/Tournament/TournamentDetails?TID=32749",
+   "sourceUrl": "https://www.hjgt.org/tournament-locations/florida/",
+   "lat": 28.5383,
+   "lng": -81.3792,
+   "region": "statewide",
+   "lastVerified": "2026-12-05T18:51:13.709Z"
+  },
+  {
+   "id": "hjgt--national-championship-boys-16-18-2nd-5th-places-presented-by--2026-12-05",
+   "name": "National Championship Boys 16-18 (2nd-5th places) presented by Foresight Sports",
+   "tour": "HJGT",
+   "source": "HJGT (Hurricane Junior Golf Tour)",
+   "startDate": "2026-12-05",
+   "endDate": "2026-12-06",
+   "venue": "ChampionsGate Golf Resort – International",
+   "city": "ChampionsGate",
+   "state": "FL",
+   "ageMin": 16,
+   "ageMax": 18,
+   "gender": "boys",
+   "type": "national",
+   "divisions": [
+    "Boys 16-18"
+   ],
+   "holes": null,
+   "feeAmount": null,
+   "registrationCloses": null,
+   "status": "unknown",
+   "entryUrl": "https://tournaments.hjgt.org/Tournament/TournamentDetails?TID=32750",
+   "sourceUrl": "https://www.hjgt.org/tournament-locations/florida/",
+   "lat": 28.2617,
+   "lng": -81.6184,
+   "region": "statewide",
+   "lastVerified": "2026-12-05T18:51:13.709Z"
+  },
+  {
+   "id": "ajga--the-nelly-invitational-presented-by-chevron--2027-01-09",
+   "name": "The Nelly Invitational presented by Chevron",
+   "tour": "AJGA",
+   "source": "AJGA",
+   "startDate": "2027-01-09",
+   "endDate": "2027-01-11",
+   "venue": "The Concession Golf Club",
+   "city": "Bradenton",
+   "state": "FL",
+   "ageMin": 12,
+   "ageMax": 19,
+   "gender": "girls",
+   "type": "national",
+   "divisions": [
+    "Girls, ages 12 - 19"
+   ],
+   "holes": 54,
+   "feeAmount": 295,
+   "registrationCloses": null,
+   "status": "unknown",
+   "entryUrl": "https://www.ajga.org/tournaments/2027002",
+   "sourceUrl": "https://www.ajga.org/tournaments/2027002/schedule-of-events",
+   "lat": 27.4989,
+   "lng": -82.5748,
+   "region": "statewide",
+   "lastVerified": "2026-12-05T18:53:50.150Z"
   },
   {
    "id": "ecjgt--ecjgt-winter-championship-at-baytowne--2027-01-30",
    "name": "ECJGT Winter Championship at Baytowne",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-01-30",
    "endDate": "2027-01-31",
    "venue": "Sandestin Resort - Baytowne",
    "city": "Miramar Beach",
    "state": "FL",
-   "ageMin": 8,
-   "ageMax": 18,
+   "ageMin": 7,
+   "ageMax": 19,
    "gender": "coed",
    "type": "championship",
-   "divisions": [],
-   "holes": null,
-   "feeAmount": null,
-   "registrationCloses": null,
+   "divisions": [
+    "Boys 16-19",
+    "Girls 15-18",
+    "Boys 14-15",
+    "Girls 12-14",
+    "Boys 12-13",
+    "Boys 10-11",
+    "Girls 10-11",
+    "Boys 8-9",
+    "Girls 8-9"
+   ],
+   "holes": 36,
+   "feeAmount": 115,
+   "registrationCloses": "2027-01-26",
    "status": "open",
    "entryUrl": "https://www.ecjrgolftour.com/tournament/34123/ecjgt-winter-championship-at-baytowne",
-   "sourceUrl": "https://www.ecjrgolftour.com/schedule",
+   "sourceUrl": "https://www.ecjrgolftour.com/tournament/34123/ecjgt-winter-championship-at-baytowne",
    "lat": 30.3744,
    "lng": -86.3586,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.195Z"
   },
   {
    "id": "ecjgt--stonebrook-junior-classic--2027-02-13",
    "name": "Stonebrook Junior Classic",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-02-13",
    "endDate": "2027-02-13",
@@ -328,12 +366,12 @@
    "lat": 30.5994,
    "lng": -87.1611,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--gulf-shores-junior-classic-notah-begay-local-qualifier--2027-03-06",
    "name": "Gulf Shores Junior Classic-Notah Begay Local Qualifier",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-03-06",
    "endDate": "2027-03-07",
@@ -341,25 +379,35 @@
    "city": "Gulf Shores",
    "state": "AL",
    "ageMin": 8,
-   "ageMax": 18,
+   "ageMax": 19,
    "gender": "coed",
    "type": "qualifier",
-   "divisions": [],
+   "divisions": [
+    "Boys 16-19",
+    "Girls 15-18",
+    "Boys 14-15",
+    "Girls 12-14",
+    "Boys 12-13",
+    "Boys 10-11",
+    "Girls 10-11",
+    "Boys 8-9",
+    "Girls 8-9"
+   ],
    "holes": null,
-   "feeAmount": null,
-   "registrationCloses": null,
+   "feeAmount": 115,
+   "registrationCloses": "2027-03-01",
    "status": "open",
    "entryUrl": "https://www.ecjrgolftour.com/tournament/34134/gulf-shores-junior-classic-notah-begay-local-qualifier",
-   "sourceUrl": "https://www.ecjrgolftour.com/schedule",
+   "sourceUrl": "https://www.ecjrgolftour.com/tournament/34134/gulf-shores-junior-classic-notah-begay-local-qualifier",
    "lat": 30.246,
    "lng": -87.7008,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--shalimar-pointe-junior-classic--2027-03-21",
    "name": "Shalimar Pointe Junior Classic",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-03-21",
    "endDate": "2027-03-21",
@@ -380,12 +428,12 @@
    "lat": 30.4458,
    "lng": -86.5791,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--ecjgt-spring-championship-at-windswept-dunes-notah-begay-loc--2027-04-03",
    "name": "ECJGT Spring Championship at Windswept Dunes-Notah Begay Local Qualifier",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-04-03",
    "endDate": "2027-04-04",
@@ -406,12 +454,12 @@
    "lat": 30.4982,
    "lng": -86.136,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--glenlakes-junior-classic--2027-04-17",
    "name": "Glenlakes Junior Classic",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-04-17",
    "endDate": "2027-04-18",
@@ -432,12 +480,12 @@
    "lat": 30.4066,
    "lng": -87.6836,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--optimist-international-qualifier--2027-04-24",
    "name": "Optimist International Qualifier",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-04-24",
    "endDate": "2027-04-24",
@@ -458,40 +506,48 @@
    "lat": 30.721,
    "lng": -86.1152,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--kelly-plantation-jr-classic-uswing-mojing-jr-world-champions--2027-05-02",
    "name": "Kelly Plantation Jr. Classic-Uswing Mojing Jr. World Championship Qualifier (ages 15-18)-presented by The Back Porch",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-05-02",
    "endDate": "2027-05-02",
    "venue": "Kelly Plantation",
    "city": "Destin",
    "state": "FL",
-   "ageMin": 15,
-   "ageMax": 18,
+   "ageMin": 7,
+   "ageMax": 19,
    "gender": "coed",
    "type": "qualifier",
    "divisions": [
-    "Ages 15-18"
+    "Boys 16-19",
+    "Boys 14-15",
+    "Girls 15-18",
+    "Girls 12-14",
+    "Boys 12-13",
+    "Boys 10-11",
+    "Girls 10-11",
+    "Boys 8-9",
+    "Girls 8-9"
    ],
    "holes": null,
-   "feeAmount": null,
-   "registrationCloses": null,
+   "feeAmount": 65,
+   "registrationCloses": "2027-04-27",
    "status": "open",
    "entryUrl": "https://www.ecjrgolftour.com/tournament/34135/kelly-plantation-jr-classic-uswing-mojing-jr-world-championship-qualifier-ages-15-18-presented-by-the-back-porch",
-   "sourceUrl": "https://www.ecjrgolftour.com/schedule",
+   "sourceUrl": "https://www.ecjrgolftour.com/tournament/34135/kelly-plantation-jr-classic-uswing-mojing-jr-world-championship-qualifier-ages-15-18-presented-by-the-back-porch",
    "lat": 30.3935,
    "lng": -86.4958,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--uswing-mojing-junior-world-championships-qualifier-at-the-li--2027-05-22",
-   "name": "Uswing Mojing Junior World Championships Qualifier at The Links and Burnt Pine-presented by RealJoy Vacations",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "name": "Uswing Mojing Junior World Championships Qualifier at The Links and Burnt Pine",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-05-22",
    "endDate": "2027-05-23",
@@ -512,12 +568,12 @@
    "lat": 30.3744,
    "lng": -86.3586,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--rtj-highland-oaks-jr-classic-notah-begay-local-qualifier-pre--2027-06-12",
    "name": "RTJ Highland Oaks Jr. Classic-Notah Begay Local Qualifier-presented by Chord Buddy",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-06-12",
    "endDate": "2027-06-13",
@@ -538,12 +594,12 @@
    "lat": 31.2232,
    "lng": -85.3905,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--48th-daily-news-junior-classic-presented-by-the-jbj-team--2027-07-10",
    "name": "48th Daily News Junior Classic-presented by the JBJ Team",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-07-10",
    "endDate": "2027-07-11",
@@ -564,12 +620,12 @@
    "lat": 30.4206,
    "lng": -86.6171,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--rtj-at-magnolia-grove-junior-classic-notah-begay-local-quali--2027-07-27",
    "name": "RTJ at Magnolia Grove Junior Classic-Notah Begay Local Qualifier",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-07-27",
    "endDate": "2027-07-28",
@@ -590,12 +646,12 @@
    "lat": 30.6944,
    "lng": -88.043,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--craft-farms-junior-classic--2027-08-08",
    "name": "Craft Farms Junior Classic",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-08-08",
    "endDate": "2027-08-08",
@@ -616,12 +672,12 @@
    "lat": 30.246,
    "lng": -87.7008,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--ecjgt-season-championship-at-santa-rosa-and-regatta-bay-pres--2027-08-21",
    "name": "ECJGT Season Championship at Santa Rosa and Regatta Bay-presented by Rigdon Real Estate",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-08-21",
    "endDate": "2027-08-22",
@@ -642,12 +698,12 @@
    "lat": 30.396,
    "lng": -86.2288,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   },
   {
    "id": "ecjgt--bay-point-junior-classic-presented-by-indus--2027-08-28",
    "name": "Bay Point Junior Classic-presented by INDUS",
-   "tour": "Emerald Coast Junior Golf Tour",
+   "tour": "ECJGT",
    "source": "Emerald Coast Junior Golf Tour",
    "startDate": "2027-08-28",
    "endDate": "2027-08-29",
@@ -668,7 +724,7 @@
    "lat": 30.1595,
    "lng": -85.6598,
    "region": "core",
-   "lastVerified": "2026-12-04T19:12:49.008Z"
+   "lastVerified": "2026-12-05T18:50:07.196Z"
   }
  ]
 }
